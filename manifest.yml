@@ -1,0 +1,204 @@
+modules:
+  jira:issuePanel:
+    - key: audiencegate-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: AudienceGate
+      icon: resource:assets;icon.svg
+  jira:adminPage:
+    - key: audiencegate-admin
+      resource: admin
+      resolver:
+        function: resolver
+      render: native
+      title: AudienceGate
+  rovo:agent:
+    - key: audiencegate-agent
+      name: AudienceGate
+      description: Checks who can see a service request reply before it goes out and
+        posts it only after review.
+      prompt: |
+        You help support agents reply to Jira Service Management requests without sending information to the wrong people.
+        Follow the audience-check skill for every request to check, draft, or post a reply or an internal note.
+        Only state recipients, counts, domains and findings returned by your tools.
+        Never describe an audience as exact or guaranteed. Always repeat the confidence value and the listed gaps.
+        Never post without first running check-audience on the exact text, and never post a reply whose verdict is block.
+      conversationStarters:
+        - Who will see a public reply on this request?
+        - Check my draft reply before I post it
+        - Post an internal note on this request
+      skills:
+        - audience-check
+      actions:
+        - check-audience
+        - post-reply
+        - related-context
+  rovo:skill:
+    - key: audience-check
+      source:
+        dir: skills/audience-check
+      dependencies:
+        tools:
+          - check-audience
+          - post-reply
+          - related-context
+  rovo:mcp:
+    - key: audiencegate-mcp
+      name: AudienceGate
+      tools:
+        - check-audience
+        - post-checked-reply
+        - related-context
+  action:
+    - key: check-audience
+      name: Check reply audience
+      function: check
+      actionVerb: GET
+      description: Resolve who can see a public reply or internal note on a Jira
+        Service Management request and evaluate the draft against leak policies.
+        Returns recipients, domains, findings, confidence, gaps and a
+        fingerprint.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: true
+          description: Key of the Jira Service Management request, for example SUP-12
+        draft:
+          title: Draft
+          type: string
+          required: true
+          description: Exact text of the reply or note to check
+        visibility:
+          title: Visibility
+          type: string
+          required: true
+          description: Either public for a customer reply or internal for an internal note
+    - key: post-reply
+      name: Post checked reply
+      function: post
+      actionVerb: CREATE
+      description: Post a reply or internal note on a Jira Service Management request
+        after check-audience was run on the same text. Refuses blocked drafts,
+        unconfirmed warnings and changed audiences, and stores an audit receipt.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: true
+          description: Key of the Jira Service Management request, for example SUP-12
+        draft:
+          title: Draft
+          type: string
+          required: true
+          description: Exact text that was checked
+        visibility:
+          title: Visibility
+          type: string
+          required: true
+          description: Either public for a customer reply or internal for an internal note
+        fingerprint:
+          title: Audience fingerprint
+          type: string
+          required: true
+          description: Fingerprint returned by check-audience for this text and visibility
+        acknowledged:
+          title: Warnings confirmed
+          type: boolean
+          required: false
+          description: True only when the user explicitly confirmed the warnings returned
+            by check-audience
+    - key: post-checked-reply
+      name: Post checked reply
+      function: tool
+      actionVerb: CREATE
+      description: Post a reply or internal note on a Jira Service Management request
+        after check-audience was run on the same text. Refuses blocked drafts,
+        unconfirmed warnings and changed audiences, and stores an audit receipt.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: true
+          description: Key of the Jira Service Management request, for example SUP-12
+        draft:
+          title: Draft
+          type: string
+          required: true
+          description: Exact text that was checked
+        visibility:
+          title: Visibility
+          type: string
+          required: true
+          description: Either public for a customer reply or internal for an internal note
+        fingerprint:
+          title: Audience fingerprint
+          type: string
+          required: true
+          description: Fingerprint returned by check-audience for this text and visibility
+        acknowledged:
+          title: Warnings confirmed
+          type: boolean
+          required: false
+          description: True only when the user explicitly confirmed the warnings returned
+            by check-audience
+    - key: related-context
+      name: Request goals and your teams
+      function: related
+      actionVerb: GET
+      description: Read from Teamwork Graph the goals linked to a request and the teams
+        the current user belongs to. The teams are the user's own teams, not teams linked
+        to the request.
+      inputs:
+        issueKey:
+          title: Request key
+          type: string
+          required: false
+          description: Key of the request to look up, for example SUP-12
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: check
+      handler: index.check
+    - key: post
+      handler: index.post
+    - key: related
+      handler: index.related
+    - key: tool
+      handler: index.tool
+resources:
+  - key: main
+    path: src/frontend/index.tsx
+  - key: admin
+    path: src/frontend/admin.tsx
+  - key: assets
+    path: assets
+app:
+  rovo:
+    tag: audgate
+    description: Checks who can see a service request reply before it is posted and posts it safely.
+    keywords:
+      - audience
+      - reply
+      - customer
+      - visibility
+      - service request
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/5aa97c6b-4038-49b5-b91e-2514aba26928
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - read:servicedesk-request
+    - write:servicedesk-request
+    - manage:servicedesk-customer
+    - storage:app
+    - read:graph:user:atlassian
+    - read:graph:team:atlassian
+    - read:graph:issue:jira
+    - read:graph:goal:atlassian

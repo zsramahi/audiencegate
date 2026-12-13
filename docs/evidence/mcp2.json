@@ -1,0 +1,74 @@
+{
+ "note": "Second MCP session after the post tool was split so receipts record channel mcp",
+ "calls": [
+  {
+   "id": 10,
+   "tools": [
+    "check-audience_development",
+    "post-checked-reply_development",
+    "related-context_development"
+   ]
+  },
+  {
+   "id": 11,
+   "result": {
+    "visibility": "internal",
+    "confidence": "resolved",
+    "externalRecipients": 0,
+    "internalViewers": 1,
+    "externalDomains": [],
+    "segments": [
+     {
+      "source": "agent",
+      "label": "Agents and collaborators with project access",
+      "count": 1,
+      "complete": true
+     }
+    ],
+    "externalPeople": [],
+    "gaps": [],
+    "caveats": [
+     "Email notification delivery depends on notification settings and customer preferences that Atlassian does not expose to apps.",
+     "Automation rules, webhooks and other apps can forward comments to recipients outside this list.",
+     "Customers can forward notification emails; mailbox-level access is not visible to Jira.",
+     "The audience is a snapshot at the time of the check and can change after posting."
+    ],
+    "verdict": "allow",
+    "findings": [],
+    "fingerprint": "af01d94ebc7427221e7c531a71dd3ff3b328dd329f9022f7fe3e7733a12999f3"
+   }
+  },
+  {
+   "id": 12,
+   "result": {
+    "posted": true,
+    "commentId": "84910",
+    "receiptSeal": "9709b5d8dd13d8122135b1752f96b3f4ddb0826c97d3f9aee5480dae533c8e06",
+    "visibility": "internal",
+    "confidence": "resolved",
+    "externalRecipients": 0,
+    "internalViewers": 1,
+    "externalDomains": [],
+    "segments": [
+     {
+      "source": "agent",
+      "label": "Agents and collaborators with project access",
+      "count": 1,
+      "complete": true
+     }
+    ],
+    "externalPeople": [],
+    "gaps": [],
+    "caveats": [
+     "Email notification delivery depends on notification settings and customer preferences that Atlassian does not expose to apps.",
+     "Automation rules, webhooks and other apps can forward comments to recipients outside this list.",
+     "Customers can forward notification emails; mailbox-level access is not visible to Jira.",
+     "The audience is a snapshot at the time of the check and can change after posting."
+    ],
+    "verdict": "allow",
+    "findings": [],
+    "fingerprint": "af01d94ebc7427221e7c531a71dd3ff3b328dd329f9022f7fe3e7733a12999f3"
+   }
+  }
+ ]
+}

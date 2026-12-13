@@ -1,0 +1,100 @@
+{
+  "environment": "DEVELOPMENT",
+  "site": "https://one-atlas-naic.atlassian.net",
+  "key": "AGD-3",
+  "participants": {
+    "status": 200,
+    "bytes": 1252,
+    "sample": "{\"size\":1,\"start\":0,\"limit\":50,\"isLastPage\":true,\"_links\":{\"self\":\"https://api.atlassian.com/ex/jira/d5e2f5ed-1dde-4d26-aa54-2096a2ed4b80/rest/servicedeskapi/request/AGD-3/participant\",\"base\":\"https://one-atlas-naic.atlassian.net\",\"context\":\"\"},\"values\":[{\"accountId\":\"qm:e3166a4c-a309-4a14-b910-4241d613f809:23aa50a3-4381-4cf2-8cd9-b1b18e06ffe0\",\"displayName\":\"Pat Moreno\",\"active\":true,\"timeZone\":\""
+  },
+  "organisations": {
+    "status": 200,
+    "bytes": 1651,
+    "sample": "{\"size\":5,\"start\":0,\"limit\":50,\"isLastPage\":true,\"_links\":{\"self\":\"https://api.atlassian.com/ex/jira/d5e2f5ed-1dde-4d26-aa54-2096a2ed4b80/rest/servicedeskapi/organization\",\"base\":\"https://one-atlas-naic.atlassian.net\",\"context\":\"\"},\"values\":[{\"id\":\"1\",\"uuid\":\"a8adeacb-212d-40e3-985c-af6a86a44e68\",\"name\":\"atlassian.enterprises\",\"_links\":{\"self\":\"https://one-atlas-naic.atlassian.net/rest/servicedesk"
+  },
+  "viewers": {
+    "status": 400,
+    "bytes": 79,
+    "sample": "{\"errorMessages\":[\"The username query parameter was not provided\"],\"errors\":{}}"
+  },
+  "review": {
+    "confidence": "bounded",
+    "external": 3,
+    "internal": 0,
+    "domains": [],
+    "segments": [
+      {
+        "source": "agent",
+        "label": "Agents and collaborators with project access",
+        "count": 0,
+        "complete": false
+      },
+      {
+        "source": "reporter",
+        "label": "Reporter",
+        "count": 1,
+        "complete": true
+      },
+      {
+        "source": "participant",
+        "label": "Request participants",
+        "count": 1,
+        "complete": true
+      },
+      {
+        "source": "organisation",
+        "label": "Acme Freight",
+        "count": 2,
+        "complete": true,
+        "ref": "3"
+      }
+    ],
+    "gaps": [
+      {
+        "code": "agentsunread",
+        "detail": "Internal users with project access could not be read: HTTP 400",
+        "blocking": false
+      },
+      {
+        "code": "emailhidden",
+        "detail": "3 external recipient(s) have no visible email address, so their domain cannot be checked.",
+        "blocking": false
+      }
+    ],
+    "verdict": "block",
+    "findings": [
+      {
+        "code": "foreignorg",
+        "severity": "block",
+        "message": "The reply names a customer organisation that is not part of this request.",
+        "evidence": [
+          "Globex Logistics"
+        ]
+      },
+      {
+        "code": "unresolved",
+        "severity": "info",
+        "message": "The audience is listed, with known limits on what Atlassian exposes.",
+        "evidence": [
+          "agentsunread",
+          "emailhidden"
+        ]
+      }
+    ]
+  },
+  "postpublic": {
+    "posted": true,
+    "comment": "84902",
+    "seal": "639d8a61fd3d677c95af75097115eefec411b11ec81de3166704f006cf6d6b09",
+    "external": 3
+  },
+  "postinternal": {
+    "posted": true,
+    "comment": "84903",
+    "seal": "1fe30a8aa12678fbd5c4b3532cacac90161d50540b3ef29f2c53006fc986f0c1",
+    "external": 0
+  },
+  "graph": {
+    "error": "TypeError: out.Ay.asApp(...).requestTeamworkGraph is not a function"
+  }
+}

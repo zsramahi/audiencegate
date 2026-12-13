@@ -1,0 +1,24 @@
+[
+ {
+  "acknowledged": false,
+  "actor": "<agent account id>",
+  "audience": "613372e17976b475fc534f2e3f88707da683b839259f726c28756ad27f5384b4",
+  "channel": "panel",
+  "comment": "84912",
+  "confidence": "resolved",
+  "domains": [
+   "acme.example.com"
+  ],
+  "draft": "1c139c2a801f9c5a3b3951e49b1611e4b87f2479892f61d2e855fdaa05403e03",
+  "external": 1,
+  "findings": [],
+  "gaps": [],
+  "internal": 1,
+  "key": "AGD-2",
+  "seal": "969e884b27824d5dc4db8c942c20c62e02f55222d9a6298c6737104110873561",
+  "time": "2026-12-13T18:00:52.424Z",
+  "verdict": "allow",
+  "version": 1,
+  "visibility": "public"
+ }
+]

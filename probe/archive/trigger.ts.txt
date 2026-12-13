@@ -1,0 +1,64 @@
+import api, { route } from '@forge/api';
+import { getAppContext } from '@forge/api';
+import { publish, review } from './jira/post';
+import { site } from './jira/site';
+import { as, context, echo } from './graph/context';
+
+export async function probe(event: { queryParameters?: Record<string, string[]> }) {
+  const environment = getAppContext().environmentType;
+  if (environment !== 'DEVELOPMENT') return { statusCode: 403, body: 'Probe is only available in development.' };
+  const key = event.queryParameters?.key?.[0];
+  const write = event.queryParameters?.write?.[0] === 'yes';
+  if (!key) return { statusCode: 400, body: 'key is required' };
+  const base = await site();
+  const result: Record<string, unknown> = { environment, site: base, key };
+  const app = api.asApp();
+
+  const read = async (name: string, path: ReturnType<typeof route>) => {
+    const response = await app.requestJira(path, { headers: { Accept: 'application/json' } });
+    const text = await response.text();
+    result[name] = { status: response.status, bytes: text.length, sample: text.slice(0, 400) };
+  };
+  await read('participants', route`/rest/servicedeskapi/request/${key}/participant`);
+  await read('organisations', route`/rest/servicedeskapi/organization`);
+  await read('viewers', route`/rest/api/3/user/permission/search?permissions=BROWSE_PROJECTS&issueKey=${key}`);
+
+  try {
+    const checked = await review(app, base, key, 'Probe draft naming Globex Logistics.', 'public');
+    result.review = {
+      confidence: checked.audience.confidence,
+      external: checked.audience.external,
+      internal: checked.audience.internal,
+      domains: checked.audience.domains,
+      segments: checked.audience.segments,
+      gaps: checked.audience.gaps,
+      verdict: checked.decision.verdict,
+      findings: checked.decision.findings
+    };
+  } catch (error) {
+    result.review = { error: String(error) };
+  }
+
+  if (write) {
+    for (const visibility of ['public', 'internal'] as const) {
+      try {
+        const outcome = await publish(app, app, { site: base, key, draft: `Forge app probe ${visibility} comment.`, visibility, acknowledged: true, actor: 'app', channel: 'panel' });
+        result[`post${visibility}`] = outcome.posted ? { posted: true, comment: outcome.receipt.comment, seal: outcome.receipt.seal, external: outcome.receipt.external } : { posted: false, reason: outcome.reason, detail: outcome.detail };
+      } catch (error) {
+        result[`post${visibility}`] = { error: String(error) };
+      }
+    }
+  }
+
+  try {
+    const account = event.queryParameters?.account?.[0];
+    if (!account) throw new Error('account is required for Teamwork Graph');
+    result.graph = await echo(as(account));
+    const issue = await (await app.requestJira(route`/rest/api/3/issue/${key}?fields=summary`)).json();
+    result.context = await context(as(account), account, event.queryParameters?.cloud?.[0] ?? '', String(issue.id));
+  } catch (error) {
+    result.graph = { error: String(error) };
+  }
+
+  return { statusCode: 200, headers: { 'Content-Type': ['application/json'] }, body: JSON.stringify(result, null, 2) };
+}

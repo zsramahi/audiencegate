@@ -1,0 +1,304 @@
+{
+  "site": "https://one-atlas-naic.atlassian.net",
+  "project": "AGD",
+  "request": "AGD-1",
+  "time": "2026-12-13T16:39:28.811Z",
+  "passed": 29,
+  "failed": 0,
+  "steps": [
+    {
+      "name": "authenticate",
+      "request": "GET /rest/api/3/myself",
+      "status": 200,
+      "pass": true,
+      "note": "accountType atlassian"
+    },
+    {
+      "name": "list request types",
+      "request": "GET /rest/servicedeskapi/servicedesk/13/requesttype",
+      "status": 200,
+      "pass": true,
+      "note": "8 types",
+      "sample": [
+        {
+          "id": "317",
+          "name": "Licensing and billing questions"
+        },
+        {
+          "id": "319",
+          "name": "Other questions"
+        },
+        {
+          "id": "318",
+          "name": "Product trial questions"
+        },
+        {
+          "id": "321",
+          "name": "Report a bug"
+        },
+        {
+          "id": "322",
+          "name": "Suggest a new feature"
+        },
+        {
+          "id": "323",
+          "name": "Suggest improvement"
+        },
+        {
+          "id": "316",
+          "name": "Technical support"
+        },
+        {
+          "id": "320",
+          "name": "Emailed request"
+        }
+      ]
+    },
+    {
+      "name": "create customer ada.reyes@acme.example.com",
+      "request": "POST /rest/servicedeskapi/customer",
+      "status": 201,
+      "pass": true,
+      "note": "accountId qm:e3166a4c-a309-4a14-b910-4241d613f809:d7fab4de-1ad0-44d4-93df-1fe4cbefd390 accountType undefined"
+    },
+    {
+      "name": "create customer ben.okoro@acme.example.com",
+      "request": "POST /rest/servicedeskapi/customer",
+      "status": 201,
+      "pass": true,
+      "note": "accountId qm:e3166a4c-a309-4a14-b910-4241d613f809:25f23190-c54f-42b3-aac2-13225d040da4 accountType undefined"
+    },
+    {
+      "name": "create customer gus.lindqvist@globex.example.com",
+      "request": "POST /rest/servicedeskapi/customer",
+      "status": 201,
+      "pass": true,
+      "note": "accountId qm:e3166a4c-a309-4a14-b910-4241d613f809:53954ddd-ec2e-4209-9c3e-8c3a0bffe2b4 accountType undefined"
+    },
+    {
+      "name": "create customer pat.moreno@partner.example.com",
+      "request": "POST /rest/servicedeskapi/customer",
+      "status": 201,
+      "pass": true,
+      "note": "accountId qm:e3166a4c-a309-4a14-b910-4241d613f809:23aa50a3-4381-4cf2-8cd9-b1b18e06ffe0 accountType undefined"
+    },
+    {
+      "name": "create organisation Acme Freight",
+      "request": "POST /rest/servicedeskapi/organization",
+      "status": 201,
+      "pass": true,
+      "note": "id 3"
+    },
+    {
+      "name": "create organisation Globex Logistics",
+      "request": "POST /rest/servicedeskapi/organization",
+      "status": 201,
+      "pass": true,
+      "note": "id 4"
+    },
+    {
+      "name": "add members to Acme Freight",
+      "request": "POST /rest/servicedeskapi/organization/3/user",
+      "status": 204,
+      "pass": true,
+      "note": "no content"
+    },
+    {
+      "name": "add members to Globex Logistics",
+      "request": "POST /rest/servicedeskapi/organization/4/user",
+      "status": 204,
+      "pass": true,
+      "note": "no content"
+    },
+    {
+      "name": "link organisation 3 to desk",
+      "request": "POST /rest/servicedeskapi/servicedesk/13/organization",
+      "status": 204,
+      "pass": true,
+      "note": "no content"
+    },
+    {
+      "name": "link organisation 4 to desk",
+      "request": "POST /rest/servicedeskapi/servicedesk/13/organization",
+      "status": 204,
+      "pass": true,
+      "note": "no content"
+    },
+    {
+      "name": "create request on behalf of customer",
+      "request": "POST /rest/servicedeskapi/request",
+      "status": 201,
+      "pass": true,
+      "note": "AGD-1 reporter Ada Reyes"
+    },
+    {
+      "name": "add request participant",
+      "request": "POST /rest/servicedeskapi/request/AGD-1/participant",
+      "status": 200,
+      "pass": true,
+      "note": "1 participants after add"
+    },
+    {
+      "name": "read request participants",
+      "request": "GET /rest/servicedeskapi/request/AGD-1/participant",
+      "status": 200,
+      "pass": true,
+      "note": "isLastPage true",
+      "sample": [
+        {
+          "accountId": "qm:e3166a4c-a309-4a14-b910-4241d613f809:23aa50a3-4381-4cf2-8cd9-b1b18e06ffe0",
+          "displayName": "Pat Moreno",
+          "emailAddress": "pat.moreno@partner.example.com",
+          "active": true
+        }
+      ]
+    },
+    {
+      "name": "share request with organisation",
+      "request": "PUT /rest/api/3/issue/AGD-1",
+      "status": 204,
+      "pass": true,
+      "note": "field customfield_10002"
+    },
+    {
+      "name": "read organisations, reporter and security from issue",
+      "request": "GET /rest/api/3/issue/AGD-1?fields=reporter,security,customfield_10002,customfield_10027",
+      "status": 200,
+      "pass": true,
+      "note": "organisations [\"Acme Freight\"]",
+      "sample": {
+        "reporter": {
+          "accountId": "qm:e3166a4c-a309-4a14-b910-4241d613f809:d7fab4de-1ad0-44d4-93df-1fe4cbefd390",
+          "accountType": "customer",
+          "emailAddress": "ada.reyes@acme.example.com"
+        },
+        "security": null,
+        "organisations": [
+          {
+            "id": "3",
+            "uuid": "8a8d1699-a5af-453f-ae50-ff49968a1981",
+            "name": "Acme Freight",
+            "created": {
+              "iso8601": "2026-12-13T11:39:17-0500",
+              "jira": "2026-12-13T11:39:17.352-0500",
+              "friendly": "Today 11:39 AM",
+              "epochMillis": 1797179957352
+            },
+            "_links": {
+              "self": "https://one-atlas-naic.atlassian.net/rest/servicedeskapi/organization/3"
+            },
+            "scimManaged": false
+          }
+        ]
+      }
+    },
+    {
+      "name": "read organisation members",
+      "request": "GET /rest/servicedeskapi/organization/3/user",
+      "status": 200,
+      "pass": true,
+      "note": "2 members isLastPage true",
+      "sample": [
+        {
+          "accountId": "qm:e3166a4c-a309-4a14-b910-4241d613f809:25f23190-c54f-42b3-aac2-13225d040da4",
+          "displayName": "Ben Okoro",
+          "emailAddress": "ben.okoro@acme.example.com"
+        },
+        {
+          "accountId": "qm:e3166a4c-a309-4a14-b910-4241d613f809:d7fab4de-1ad0-44d4-93df-1fe4cbefd390",
+          "displayName": "Ada Reyes",
+          "emailAddress": "ada.reyes@acme.example.com"
+        }
+      ]
+    },
+    {
+      "name": "list all organisations",
+      "request": "GET /rest/servicedeskapi/organization?limit=100",
+      "status": 200,
+      "pass": true,
+      "note": "4 organisations",
+      "sample": [
+        "atlassian.enterprises",
+        "Campbell Lake Freight Inc",
+        "Acme Freight",
+        "Globex Logistics"
+      ]
+    },
+    {
+      "name": "post public reply",
+      "request": "POST /rest/servicedeskapi/request/AGD-1/comment",
+      "status": 201,
+      "pass": true,
+      "note": "comment 84900 public true"
+    },
+    {
+      "name": "post internal note",
+      "request": "POST /rest/servicedeskapi/request/AGD-1/comment",
+      "status": 201,
+      "pass": true,
+      "note": "comment 84901 public false"
+    },
+    {
+      "name": "customer-visible comment list excludes internal note",
+      "request": "GET /rest/servicedeskapi/request/AGD-1/comment?public=true&internal=false",
+      "status": 200,
+      "pass": true,
+      "note": "ids [\"84900\"]"
+    },
+    {
+      "name": "internal comment list contains internal note",
+      "request": "GET /rest/servicedeskapi/request/AGD-1/comment?public=false&internal=true",
+      "status": 200,
+      "pass": true,
+      "note": "ids [\"84901\"]"
+    },
+    {
+      "name": "platform flag sd.public.comment on public reply",
+      "request": "GET /rest/api/3/comment/84900/properties/sd.public.comment",
+      "status": 404,
+      "pass": true,
+      "note": "{\"errors\":{},\"errorMessages\":[\"The property sd.public.comment does not exist.\"],\"httpStatusCode\":{\"empty\":false,\"present\":true}}"
+    },
+    {
+      "name": "jsdPublic flag on public reply",
+      "request": "GET /rest/api/3/issue/AGD-1/comment/84900",
+      "status": 200,
+      "pass": true,
+      "note": "jsdPublic true"
+    },
+    {
+      "name": "platform flag sd.public.comment on internal note",
+      "request": "GET /rest/api/3/comment/84901/properties/sd.public.comment",
+      "status": 200,
+      "pass": true,
+      "note": "{\"internal\":true}"
+    },
+    {
+      "name": "jsdPublic flag on internal note",
+      "request": "GET /rest/api/3/issue/AGD-1/comment/84901",
+      "status": 200,
+      "pass": true,
+      "note": "jsdPublic false"
+    },
+    {
+      "name": "read internal users with project access",
+      "request": "GET /rest/api/3/user/assignable/search?project=AGD&maxResults=100",
+      "status": 200,
+      "pass": true,
+      "note": "1 assignable users",
+      "sample": [
+        {
+          "accountId": "<agent account id>",
+          "accountType": "atlassian"
+        }
+      ]
+    },
+    {
+      "name": "read desk customers (experimental)",
+      "request": "GET /rest/servicedeskapi/servicedesk/13/customer?limit=50",
+      "status": 200,
+      "pass": true,
+      "note": "27 customers"
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+1
+00:00:01,000 --> 00:00:03,649
+This button sends a message to customers.
+
+2
+00:00:03,902 --> 00:00:06,168
+Jira does not tell you which ones.
+
+3
+00:00:06,668 --> 00:00:10,413
+On a shared request, that can be a whole organisation...
+
+4
+00:00:10,453 --> 00:00:13,438
+and someone from a partner company.
+
+5
+00:00:16,050 --> 00:00:18,611
+AudienceGate shows you the audience first.
+
+6
+00:00:18,651 --> 00:00:21,694
+Then it posts only to the audience you reviewed.
+
+7
+00:00:22,850 --> 00:00:24,709
+Here is a simple request.
+
+8
+00:00:24,963 --> 00:00:27,565
+I write the reply and check the audience.
+
+9
+00:00:30,329 --> 00:00:32,873
+One person outside the team will see it.
+
+10
+00:00:32,965 --> 00:00:35,532
+The policy passes, so I post.
+
+11
+00:00:37,829 --> 00:00:40,756
+Every post leaves a sealed receipt.
+
+12
+00:00:43,033 --> 00:00:44,816
+This request is different.
+
+13
+00:00:44,856 --> 00:00:48,833
+It is shared with a customer organisation, and it has a participant from
+
+14
+00:00:48,873 --> 00:00:49,861
+a partner.
+
+15
+00:00:50,196 --> 00:00:52,404
+Three people will see this reply.
+
+16
+00:00:52,658 --> 00:00:56,514
+For each one, AudienceGate shows why they are included.
+
+17
+00:01:01,296 --> 00:01:05,030
+One of them uses a different email domain, so I have to confirm before I
+
+18
+00:01:05,070 --> 00:01:06,801
+can post.
+
+19
+00:01:09,150 --> 00:01:11,543
+This request belongs to Globex.
+
+20
+00:01:11,704 --> 00:01:14,632
+My reply mentions a different customer by name.
+
+21
+00:01:16,815 --> 00:01:17,769
+Blocked.
+
+22
+00:01:17,930 --> 00:01:20,056
+There is no post button at all.
+
+23
+00:01:26,132 --> 00:01:30,074
+A pasted access token is blocked as well, and it is masked,
+
+24
+00:01:30,114 --> 00:01:32,937
+both here and in the receipt.
+
+25
+00:01:34,483 --> 00:01:37,387
+An audience can change between review and send.
+
+26
+00:01:37,548 --> 00:01:40,835
+While this reply waits, someone adds a participant.
+
+27
+00:01:41,213 --> 00:01:44,145
+AudienceGate checks again at the moment of posting...
+
+28
+00:01:44,185 --> 00:01:45,464
+and refuses.
+
+29
+00:01:45,555 --> 00:01:47,356
+Nothing was sent.
+
+30
+00:01:51,083 --> 00:01:55,404
+Where Jira exposes only part of the picture, the panel says so.
+
+31
+00:01:55,495 --> 00:02:00,767
+It lists its limits, and it never claims more than it can verify.
+
+32
+00:02:05,283 --> 00:02:07,588
+Internal notes go through the same gate.
+
+33
+00:02:07,628 --> 00:02:09,813
+Only the team will see this one.
+
+34
+00:02:17,650 --> 00:02:20,055
+The same gate is available to Rovo.
+
+35
+00:02:28,971 --> 00:02:33,076
+The agent checks the audience, shows me exactly what it is about to post,
+
+36
+00:02:33,116 --> 00:02:35,068
+and waits for my confirmation.
+
+37
+00:02:41,181 --> 00:02:44,933
+Ask it to send something the policy blocks, and it refuses.
+
+38
+00:02:46,981 --> 00:02:50,737
+The decision is made by fixed rules, not by a language model,
+
+39
+00:02:50,777 --> 00:02:54,099
+and no customer data leaves Atlassian.
+
+40
+00:02:56,850 --> 00:02:58,842
+Teamwork Graph adds context:
+
+41
+00:02:58,882 --> 00:03:03,702
+whether any goals are linked to a request, and the teams of the person asking.
+
+42
+00:03:07,583 --> 00:03:12,466
+The same tools are exposed over MCP, so other agents get the same checks...
+
+43
+00:03:12,506 --> 00:03:14,806
+and the same refusals.
+
+44
+00:03:20,383 --> 00:03:22,800
+Administrators set the policy.
+
+45
+00:03:29,970 --> 00:03:34,249
+Every post, from the panel, from Rovo or over MCP,
+
+46
+00:03:34,289 --> 00:03:35,452
+is recorded:
+
+47
+00:03:35,613 --> 00:03:38,854
+who could see it, what was flagged, and who sent it.
+
+48
+00:03:41,510 --> 00:03:45,145
+The reply text itself is never stored.
+
+49
+00:03:48,167 --> 00:03:49,276
+AudienceGate.
+
+50
+00:03:49,316 --> 00:03:52,046
+Know your audience before you press send.

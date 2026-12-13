@@ -1,0 +1,135 @@
+{
+  "environment": "DEVELOPMENT",
+  "site": "https://one-atlas-naic.atlassian.net",
+  "key": "AGD-3",
+  "participants": {
+    "status": 200,
+    "bytes": 1252,
+    "sample": "{\"size\":1,\"start\":0,\"limit\":50,\"isLastPage\":true,\"_links\":{\"self\":\"https://api.atlassian.com/ex/jira/d5e2f5ed-1dde-4d26-aa54-2096a2ed4b80/rest/servicedeskapi/request/AGD-3/participant\",\"base\":\"https://one-atlas-naic.atlassian.net\",\"context\":\"\"},\"values\":[{\"accountId\":\"qm:e3166a4c-a309-4a14-b910-4241d613f809:23aa50a3-4381-4cf2-8cd9-b1b18e06ffe0\",\"displayName\":\"Pat Moreno\",\"active\":true,\"timeZone\":\""
+  },
+  "organisations": {
+    "status": 200,
+    "bytes": 1651,
+    "sample": "{\"size\":5,\"start\":0,\"limit\":50,\"isLastPage\":true,\"_links\":{\"self\":\"https://api.atlassian.com/ex/jira/d5e2f5ed-1dde-4d26-aa54-2096a2ed4b80/rest/servicedeskapi/organization\",\"base\":\"https://one-atlas-naic.atlassian.net\",\"context\":\"\"},\"values\":[{\"id\":\"1\",\"uuid\":\"a8adeacb-212d-40e3-985c-af6a86a44e68\",\"name\":\"atlassian.enterprises\",\"_links\":{\"self\":\"https://one-atlas-naic.atlassian.net/rest/servicedesk"
+  },
+  "viewers": {
+    "status": 200,
+    "bytes": 15991,
+    "sample": "[{\"self\":\"https://api.atlassian.com/ex/jira/d5e2f5ed-1dde-4d26-aa54-2096a2ed4b80/rest/api/3/user?accountId=712020:7f309c09-5493-4d97-9a26-e4c8c8efe4bf\",\"accountId\":\"712020:7f309c09-5493-4d97-9a26-e4c8c8efe4bf\",\"accountType\":\"app\",\"emailAddress\":\"\",\"avatarUrls\":{\"48x48\":\"https://secure.gravatar.com/avatar/f997b26c47ca3324b4db13b918a9d777?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.pub"
+  },
+  "review": {
+    "confidence": "bounded",
+    "external": 3,
+    "internal": 1,
+    "domains": [],
+    "segments": [
+      {
+        "source": "agent",
+        "label": "Agents and collaborators with project access",
+        "count": 1,
+        "complete": true
+      },
+      {
+        "source": "reporter",
+        "label": "Reporter",
+        "count": 1,
+        "complete": true
+      },
+      {
+        "source": "participant",
+        "label": "Request participants",
+        "count": 1,
+        "complete": true
+      },
+      {
+        "source": "organisation",
+        "label": "Acme Freight",
+        "count": 2,
+        "complete": true,
+        "ref": "3"
+      }
+    ],
+    "gaps": [
+      {
+        "code": "emailhidden",
+        "detail": "3 external recipient(s) have no visible email address, so their domain cannot be checked.",
+        "blocking": false
+      }
+    ],
+    "verdict": "block",
+    "findings": [
+      {
+        "code": "foreignorg",
+        "severity": "block",
+        "message": "The reply names a customer organisation that is not part of this request.",
+        "evidence": [
+          "Globex Logistics"
+        ]
+      },
+      {
+        "code": "unresolved",
+        "severity": "info",
+        "message": "The audience is listed, with known limits on what Atlassian exposes.",
+        "evidence": [
+          "emailhidden"
+        ]
+      }
+    ]
+  },
+  "graph": {
+    "data": {
+      "echo": "audiencegate"
+    },
+    "extensions": {
+      "request_id": "73af4c56-faf4-401c-a695-850a85f7ffac",
+      "tId": "3ce7eda6e39e40cca9ca242696ecb9f1"
+    }
+  },
+  "context": {
+    "state": "ok",
+    "detail": "Linked context from Teamwork Graph.",
+    "teams": [
+      {
+        "id": "ari:cloud:identity::team/2fd50d00-6cb5-4a0a-b841-b24f4e37ca0f",
+        "name": "Team Pulse"
+      },
+      {
+        "id": "ari:cloud:identity::team/b3f9642d-ae8b-402d-8dd9-10a40968af4d",
+        "name": "Team Echo"
+      },
+      {
+        "id": "ari:cloud:identity::team/5cea62be-b370-494c-8447-c2c8ddd08304",
+        "name": "Team Atlas"
+      },
+      {
+        "id": "ari:cloud:identity::team/4fba2c13-503e-4165-bc76-3ef0f87dcf58",
+        "name": "Team Vault"
+      },
+      {
+        "id": "ari:cloud:identity::team/54cec49d-1f6a-468a-b86d-184188897719",
+        "name": "Team Orbit"
+      },
+      {
+        "id": "ari:cloud:identity::team/6c51b322-3b0b-4a39-9473-bc74396f5cb1",
+        "name": "Team Nova"
+      },
+      {
+        "id": "ari:cloud:identity::team/455778e2-ca29-4a1d-8380-2bb369e35846",
+        "name": "Legal"
+      },
+      {
+        "id": "ari:cloud:identity::team/e668c043-7452-4e87-bbda-315128a89b85",
+        "name": "People Services"
+      },
+      {
+        "id": "ari:cloud:identity::team/a91e6b62-3e23-4d8e-acca-5e961cb7cd5f",
+        "name": "Sales"
+      },
+      {
+        "id": "ari:cloud:identity::team/a5c02876-b52f-4de5-92c9-849827106d43",
+        "name": "Marketing"
+      }
+    ],
+    "goals": []
+  }
+}

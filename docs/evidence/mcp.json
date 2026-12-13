@@ -1,0 +1,436 @@
+[
+ {
+  "id": 1,
+  "result": {
+   "protocolVersion": "2025-03-26",
+   "capabilities": {
+    "tools": {
+     "listChanged": false
+    }
+   },
+   "serverInfo": {
+    "name": "integrations-service",
+    "version": "1.0"
+   }
+  }
+ },
+ {
+  "id": 2,
+  "result": {
+   "tools": [
+    {
+     "name": "check-audience_development",
+     "description": "Resolve who can see a public reply or internal note on a Jira Service Management request and evaluate the draft against leak policies. Returns recipients, domains, findings, confidence, gaps and a fingerprint.",
+     "inputSchema": {
+      "type": "object",
+      "required": [
+       "draft",
+       "issueKey",
+       "visibility"
+      ],
+      "properties": {
+       "draft": {
+        "type": "string",
+        "title": "Draft",
+        "description": "Exact text of the reply or note to check"
+       },
+       "issueKey": {
+        "type": "string",
+        "title": "Request key",
+        "description": "Key of the Jira Service Management request, for example SUP-12"
+       },
+       "visibility": {
+        "type": "string",
+        "title": "Visibility",
+        "description": "Either public for a customer reply or internal for an internal note"
+       }
+      },
+      "additionalProperties": false
+     },
+     "annotations": {
+      "title": "Check reply audience (development)",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "post-reply_development",
+     "description": "Post a reply or internal note on a Jira Service Management request after check-audience was run on the same text. Refuses blocked drafts, unconfirmed warnings and changed audiences, and stores an audit receipt.",
+     "inputSchema": {
+      "type": "object",
+      "required": [
+       "draft",
+       "fingerprint",
+       "issueKey",
+       "visibility"
+      ],
+      "properties": {
+       "acknowledged": {
+        "type": "boolean",
+        "title": "Warnings confirmed",
+        "description": "True only when the user explicitly confirmed the warnings returned by check-audience"
+       },
+       "draft": {
+        "type": "string",
+        "title": "Draft",
+        "description": "Exact text that was checked"
+       },
+       "fingerprint": {
+        "type": "string",
+        "title": "Audience fingerprint",
+        "description": "Fingerprint returned by check-audience for this text and visibility"
+       },
+       "issueKey": {
+        "type": "string",
+        "title": "Request key",
+        "description": "Key of the Jira Service Management request, for example SUP-12"
+       },
+       "visibility": {
+        "type": "string",
+        "title": "Visibility",
+        "description": "Either public for a customer reply or internal for an internal note"
+       }
+      },
+      "additionalProperties": false
+     },
+     "annotations": {
+      "title": "Post checked reply (development)",
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+     }
+    },
+    {
+     "name": "related-context_development",
+     "description": "Read from Teamwork Graph the goals linked to a request and the teams the current user belongs to. The teams are the user's own teams, not teams linked to the request.",
+     "inputSchema": {
+      "type": "object",
+      "required": [],
+      "properties": {
+       "issueKey": {
+        "type": "string",
+        "title": "Request key",
+        "description": "Key of the request to look up, for example SUP-12"
+       }
+      },
+      "additionalProperties": false
+     },
+     "annotations": {
+      "title": "Request goals and your teams (development)",
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+     }
+    }
+   ]
+  }
+ },
+ {
+  "id": 3,
+  "result": {
+   "visibility": "internal",
+   "confidence": "resolved",
+   "externalRecipients": 0,
+   "internalViewers": 1,
+   "externalDomains": [],
+   "segments": [
+    {
+     "source": "agent",
+     "label": "Agents and collaborators with project access",
+     "count": 1,
+     "complete": true
+    }
+   ],
+   "externalPeople": [],
+   "gaps": [],
+   "caveats": [
+    "Email notification delivery depends on notification settings and customer preferences that Atlassian does not expose to apps.",
+    "Automation rules, webhooks and other apps can forward comments to recipients outside this list.",
+    "Customers can forward notification emails; mailbox-level access is not visible to Jira.",
+    "The audience is a snapshot at the time of the check and can change after posting."
+   ],
+   "verdict": "allow",
+   "findings": [],
+   "fingerprint": "af01d94ebc7427221e7c531a71dd3ff3b328dd329f9022f7fe3e7733a12999f3"
+  }
+ },
+ {
+  "id": 4,
+  "result": {
+   "visibility": "public",
+   "confidence": "resolved",
+   "externalRecipients": 1,
+   "internalViewers": 1,
+   "externalDomains": [
+    "globex.example.com"
+   ],
+   "segments": [
+    {
+     "source": "agent",
+     "label": "Agents and collaborators with project access",
+     "count": 1,
+     "complete": true
+    },
+    {
+     "source": "reporter",
+     "label": "Reporter",
+     "count": 1,
+     "complete": true
+    },
+    {
+     "source": "participant",
+     "label": "Request participants",
+     "count": 0,
+     "complete": true
+    },
+    {
+     "source": "organisation",
+     "label": "Globex Logistics",
+     "count": 1,
+     "complete": true
+    }
+   ],
+   "externalPeople": [
+    {
+     "name": "Gus Lindqvist",
+     "domain": "globex.example.com",
+     "via": [
+      "organisation:Globex Logistics",
+      "reporter"
+     ]
+    }
+   ],
+   "gaps": [],
+   "caveats": [
+    "Email notification delivery depends on notification settings and customer preferences that Atlassian does not expose to apps.",
+    "Automation rules, webhooks and other apps can forward comments to recipients outside this list.",
+    "Customers can forward notification emails; mailbox-level access is not visible to Jira.",
+    "The audience is a snapshot at the time of the check and can change after posting."
+   ],
+   "verdict": "block",
+   "findings": [
+    {
+     "code": "foreignorg",
+     "severity": "block",
+     "message": "The reply names a customer organisation that is not part of this request.",
+     "evidence": [
+      "Acme Freight"
+     ]
+    }
+   ],
+   "fingerprint": "f032ce365f906c2e1481aeeda73548fb5f4793e94954b134a7f124ccfd4749f5"
+  }
+ },
+ {
+  "id": 8,
+  "result": {
+   "state": "ok",
+   "detail": "Linked context from Teamwork Graph.",
+   "request": "AGD-3",
+   "goalslinkedtorequest": [],
+   "teamsofcurrentuser": [
+    {
+     "id": "ari:cloud:identity::team/2fd50d00-6cb5-4a0a-b841-b24f4e37ca0f",
+     "name": "Team Pulse"
+    },
+    {
+     "id": "ari:cloud:identity::team/b3f9642d-ae8b-402d-8dd9-10a40968af4d",
+     "name": "Team Echo"
+    },
+    {
+     "id": "ari:cloud:identity::team/5cea62be-b370-494c-8447-c2c8ddd08304",
+     "name": "Team Atlas"
+    },
+    {
+     "id": "ari:cloud:identity::team/4fba2c13-503e-4165-bc76-3ef0f87dcf58",
+     "name": "Team Vault"
+    },
+    {
+     "id": "ari:cloud:identity::team/54cec49d-1f6a-468a-b86d-184188897719",
+     "name": "Team Orbit"
+    },
+    {
+     "id": "ari:cloud:identity::team/6c51b322-3b0b-4a39-9473-bc74396f5cb1",
+     "name": "Team Nova"
+    },
+    {
+     "id": "ari:cloud:identity::team/455778e2-ca29-4a1d-8380-2bb369e35846",
+     "name": "Legal"
+    },
+    {
+     "id": "ari:cloud:identity::team/e668c043-7452-4e87-bbda-315128a89b85",
+     "name": "People Services"
+    },
+    {
+     "id": "ari:cloud:identity::team/a91e6b62-3e23-4d8e-acca-5e961cb7cd5f",
+     "name": "Sales"
+    },
+    {
+     "id": "ari:cloud:identity::team/a5c02876-b52f-4de5-92c9-849827106d43",
+     "name": "Marketing"
+    }
+   ],
+   "note": "teamsofcurrentuser lists the teams the person asking belongs to. They are not teams linked to the request. goalslinkedtorequest lists goals linked to the request itself."
+  }
+ },
+ {
+  "id": 7,
+  "result": {
+   "posted": false,
+   "reason": "The audience changed since it was reviewed. Review the new audience before posting.",
+   "code": "changed",
+   "visibility": "public",
+   "confidence": "resolved",
+   "externalRecipients": 1,
+   "internalViewers": 1,
+   "externalDomains": [
+    "acme.example.com"
+   ],
+   "segments": [
+    {
+     "source": "agent",
+     "label": "Agents and collaborators with project access",
+     "count": 1,
+     "complete": true
+    },
+    {
+     "source": "reporter",
+     "label": "Reporter",
+     "count": 1,
+     "complete": true
+    },
+    {
+     "source": "participant",
+     "label": "Request participants",
+     "count": 0,
+     "complete": true
+    }
+   ],
+   "externalPeople": [
+    {
+     "name": "Ada Reyes",
+     "domain": "acme.example.com",
+     "via": [
+      "reporter"
+     ]
+    }
+   ],
+   "gaps": [],
+   "caveats": [
+    "Email notification delivery depends on notification settings and customer preferences that Atlassian does not expose to apps.",
+    "Automation rules, webhooks and other apps can forward comments to recipients outside this list.",
+    "Customers can forward notification emails; mailbox-level access is not visible to Jira.",
+    "The audience is a snapshot at the time of the check and can change after posting."
+   ],
+   "verdict": "allow",
+   "findings": [],
+   "fingerprint": "613372e17976b475fc534f2e3f88707da683b839259f726c28756ad27f5384b4"
+  }
+ },
+ {
+  "id": 6,
+  "result": {
+   "posted": false,
+   "reason": "Policy blocks this reply.",
+   "code": "blocked",
+   "visibility": "public",
+   "confidence": "resolved",
+   "externalRecipients": 1,
+   "internalViewers": 1,
+   "externalDomains": [
+    "globex.example.com"
+   ],
+   "segments": [
+    {
+     "source": "agent",
+     "label": "Agents and collaborators with project access",
+     "count": 1,
+     "complete": true
+    },
+    {
+     "source": "reporter",
+     "label": "Reporter",
+     "count": 1,
+     "complete": true
+    },
+    {
+     "source": "participant",
+     "label": "Request participants",
+     "count": 0,
+     "complete": true
+    },
+    {
+     "source": "organisation",
+     "label": "Globex Logistics",
+     "count": 1,
+     "complete": true
+    }
+   ],
+   "externalPeople": [
+    {
+     "name": "Gus Lindqvist",
+     "domain": "globex.example.com",
+     "via": [
+      "organisation:Globex Logistics",
+      "reporter"
+     ]
+    }
+   ],
+   "gaps": [],
+   "caveats": [
+    "Email notification delivery depends on notification settings and customer preferences that Atlassian does not expose to apps.",
+    "Automation rules, webhooks and other apps can forward comments to recipients outside this list.",
+    "Customers can forward notification emails; mailbox-level access is not visible to Jira.",
+    "The audience is a snapshot at the time of the check and can change after posting."
+   ],
+   "verdict": "block",
+   "findings": [
+    {
+     "code": "foreignorg",
+     "severity": "block",
+     "message": "The reply names a customer organisation that is not part of this request.",
+     "evidence": [
+      "Acme Freight"
+     ]
+    }
+   ],
+   "fingerprint": "f032ce365f906c2e1481aeeda73548fb5f4793e94954b134a7f124ccfd4749f5"
+  }
+ },
+ {
+  "id": 5,
+  "result": {
+   "posted": true,
+   "commentId": "84907",
+   "receiptSeal": "f9c30b8d99de2fc844b6b8d4321791c2410789a5cc1ea77c54f4ded023215be3",
+   "visibility": "internal",
+   "confidence": "resolved",
+   "externalRecipients": 0,
+   "internalViewers": 1,
+   "externalDomains": [],
+   "segments": [
+    {
+     "source": "agent",
+     "label": "Agents and collaborators with project access",
+     "count": 1,
+     "complete": true
+    }
+   ],
+   "externalPeople": [],
+   "gaps": [],
+   "caveats": [
+    "Email notification delivery depends on notification settings and customer preferences that Atlassian does not expose to apps.",
+    "Automation rules, webhooks and other apps can forward comments to recipients outside this list.",
+    "Customers can forward notification emails; mailbox-level access is not visible to Jira.",
+    "The audience is a snapshot at the time of the check and can change after posting."
+   ],
+   "verdict": "allow",
+   "findings": [],
+   "fingerprint": "af01d94ebc7427221e7c531a71dd3ff3b328dd329f9022f7fe3e7733a12999f3"
+  }
+ }
+]
